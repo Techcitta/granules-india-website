@@ -366,19 +366,17 @@
   background: #ffffff !important;
 }
 
-.ld-photo--n-ravi-kumar img,
-.ld-profile-img-frame.ld-profile-img--n-ravi-kumar img {
+.ld-card:hover .ld-photo--ramraj-rangarajalu img {
+  transform: scale(1.03) !important;
+}
+
+.ld-photo.ld-photo--n-ravi-kumar img,
+.ld-profile-banner-left .ld-profile-img-frame.ld-profile-img--n-ravi-kumar img {
   object-fit: cover !important;
-  object-position: center 8% !important;
-  transform: scale(1.18) !important;
-  transform-origin: center 41% !important;
+  object-position: center top !important;
 }
 
 .ld-card:hover .ld-photo--n-ravi-kumar img {
-  transform: scale(1.21) !important;
-}
-
-.ld-card:hover .ld-photo--ramraj-rangarajalu img {
   transform: scale(1.03) !important;
 }
 

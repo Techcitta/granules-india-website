@@ -418,9 +418,9 @@ export default function InvestorFilteredSection({
             <div className="ct-investor-subsection">
               <h4 className="ct-investor-subheading">Registrar and Transfer Agent</h4>
               <div className="ct-address-text-block">
-                <p className="ct-address-line"><strong>M/s. KFin Technologies Limited</strong></p>
+                <p className="ct-address-line"><strong>KFin Technologies Limited</strong></p>
                 <p className="ct-address-line">
-                  Selenium Tower B, Plot 31-32, Gachibowli, Financial District, Nanakramguda, Hyderabad – 500 032.
+                  6th Floor, South Tower, Rajapushpa West Avenue, Survey No. 115, Kokapet, Serilingampally Mandal, Ranga Reddy District, Hyderabad, Telangana – 500075
                 </p>
               </div>
               <div className="ct-action-pills-row">

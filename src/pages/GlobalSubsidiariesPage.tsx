@@ -18,7 +18,7 @@ const SUBSIDIARY_ITEMS: SubsidiaryItem[] = [
   {
     index: '01',
     name: 'Granules Pharmaceuticals Inc.',
-    image: '/assets/company/GPI-Cover.jpeg',
+    image: '/assets/company/gpi-facility.webp',
     description:
       "Strengthening patient access in North America through direct commercial presence and manufacturing base.",
     ctaText: 'Know More',

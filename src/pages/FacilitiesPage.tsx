@@ -65,7 +65,7 @@ const FACILITIES: Facility[] = [
     categories: ['Formulations'],
     country: 'USA',
     countryCode: 'US',
-    image: 'GPI-Cover.jpeg',
+    image: 'gpi-facility.webp',
     fdCapacity: '2 Bn',
   },
   {

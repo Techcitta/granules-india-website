@@ -310,8 +310,8 @@ export default function ContactPage() {
           <hr className="ct-divider" />
 
           <div className="ct-subsection">
-            <h3 className="ct-sub-heading">Registrar — KFin Technologies</h3>
-            <p className="ct-sub-desc">Selenium Tower B, Gachibowli, Financial District, Hyderabad – 500 032.</p>
+            <h3 className="ct-sub-heading">Registrar — KFin Technologies Limited</h3>
+            <p className="ct-sub-desc">6th Floor, South Tower, Rajapushpa West Avenue, Survey No. 115, Kokapet, Serilingampally Mandal, Ranga Reddy District, Hyderabad, Telangana – 500075</p>
             <div className="ct-contact-chips">
               <a href="tel:18003094001" className="ct-contact-chip ct-contact-chip--phone">
                 1-800-309-4001 (Toll Free)
