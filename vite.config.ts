@@ -92,6 +92,65 @@ function chatbotAskProxyPlugin(target: string, apiKey: string): Plugin {
   };
 }
 
+const DEFAULT_TALENT_API_URL =
+  'http://careers.uat.mygranules.com/api/talent-community';
+
+function talentCommunityProxyPlugin(target: string, apiKey: string): Plugin {
+  return {
+    name: 'talent-community-proxy',
+    configureServer(server) {
+      server.middlewares.use('/api/talent-community', async (req, res, next) => {
+        if (req.method === 'OPTIONS') {
+          res.statusCode = 204;
+          res.setHeader('Access-Control-Allow-Methods', 'POST, OPTIONS');
+          res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+          res.end();
+          return;
+        }
+
+        if (req.method !== 'POST') {
+          next();
+          return;
+        }
+
+        if (!apiKey) {
+          res.statusCode = 500;
+          res.setHeader('Content-Type', 'application/json');
+          res.end(JSON.stringify({ error: 'TALENT_API_KEY is not set in .env' }));
+          return;
+        }
+
+        try {
+          const chunks: Buffer[] = [];
+          for await (const chunk of req) {
+            chunks.push(typeof chunk === 'string' ? Buffer.from(chunk) : chunk);
+          }
+
+          const contentType = req.headers['content-type'] ?? '';
+          const upstream = await fetch(target, {
+            method: 'POST',
+            headers: {
+              'x-api-key': apiKey,
+              ...(contentType ? { 'Content-Type': contentType } : {}),
+              Accept: 'application/json',
+            },
+            body: Buffer.concat(chunks),
+          });
+
+          const text = await upstream.text();
+          res.statusCode = upstream.status;
+          res.setHeader('Content-Type', upstream.headers.get('content-type') ?? 'application/json');
+          res.end(text);
+        } catch {
+          res.statusCode = 502;
+          res.setHeader('Content-Type', 'application/json');
+          res.end(JSON.stringify({ error: 'Talent Community API proxy failed' }));
+        }
+      });
+    },
+  };
+}
+
 function servePublicAssetsPlugin(): Plugin {
   return {
     name: 'serve-public-assets',
@@ -121,9 +180,16 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
   const chatbotApiKey = env.CHATBOT_API_KEY || env.VITE_CHATBOT_API_KEY || '';
   const chatbotTarget = resolveChatbotTarget(env);
+  const talentApiKey = env.TALENT_API_KEY || '';
+  const talentApiUrl = (env.TALENT_API_URL || DEFAULT_TALENT_API_URL).trim();
 
   return {
-  plugins: [react(), chatbotAskProxyPlugin(chatbotTarget, chatbotApiKey), servePublicAssetsPlugin()],
+  plugins: [
+    react(),
+    chatbotAskProxyPlugin(chatbotTarget, chatbotApiKey),
+    talentCommunityProxyPlugin(talentApiUrl, talentApiKey),
+    servePublicAssetsPlugin(),
+  ],
   build: {
     outDir: 'dist',
     sourcemap: false,

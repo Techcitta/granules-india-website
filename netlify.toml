@@ -2,6 +2,17 @@
   publish = "dist"
   command = "npm run build"
 
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
+# Recruit Portal proxy — must be before SPA catch-all
+[[redirects]]
+  from = "/api/talent-community"
+  to = "/.netlify/functions/talent-community"
+  status = 200
+  force = true
+
 [[redirects]]
   from = "https://granulesindia.com/*"
   to = "https://www.granulesindia.com/:splat"

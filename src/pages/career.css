@@ -2426,6 +2426,39 @@
   text-decoration: underline !important;
 }
 
+.car-talent-form-error {
+  grid-column: 1 / -1;
+  padding: 12px 16px;
+  border-radius: 12px;
+  background: #fff1f1;
+  border: 1px solid #f5c2c2;
+  color: #b42318;
+  font-family: 'Manrope', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.car-talent-field-error {
+  display: block;
+  margin-top: 6px;
+  color: #b42318;
+  font-family: 'Manrope', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.car-talent-field-error--full {
+  grid-column: 1 / -1;
+  margin-top: -8px;
+}
+
+.car-talent-field input[aria-invalid='true'],
+.car-talent-field select[aria-invalid='true'] {
+  border-color: #f04438 !important;
+}
+
 .car-talent-success {
   grid-column: 1 / -1;
   padding: 24px 30px;

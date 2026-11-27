@@ -1,7 +1,10 @@
 import { useEffect, useLayoutEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { NavBar, CompanyFooter } from '../components/company';
-import { submitToGoogleSheet, fileToBase64 } from '../lib/sheetsService';
+import {
+  submitTalentCommunity,
+  type TalentFieldErrors,
+} from '../lib/talentCommunityApi';
 import '../components/company/company.css';
 import './career.css';
 
@@ -211,6 +214,7 @@ export default function CareerOverviewPage() {
   const [cvFile, setCvFile] = useState<File | null>(null);
   const [talentSubmitting, setTalentSubmitting] = useState<boolean>(false);
   const [talentSubmitted, setTalentSubmitted] = useState<boolean>(false);
+  const [talentErrors, setTalentErrors] = useState<TalentFieldErrors>({});
 
   const currentAreaBg = (activeArea >= 0 && CAREER_AREAS[activeArea]?.bg) ? CAREER_AREAS[activeArea].bg : CAREER_AREAS[0].bg;
 
@@ -724,8 +728,10 @@ export default function CareerOverviewPage() {
               <div className="car-talent-card">
                 <form
                   className="car-talent-form-grid"
+                  noValidate
                   onSubmit={async (e) => {
                     e.preventDefault();
+                    setTalentErrors({});
                     setTalentSubmitting(true);
 
                     const formEl = e.currentTarget;
@@ -738,33 +744,32 @@ export default function CareerOverviewPage() {
                     const interest = interestSelect?.options[interestSelect.selectedIndex]?.text || '';
                     const consent = (formEl.querySelector('#talent-consent') as HTMLInputElement)?.checked || false;
 
-                    let base64 = '';
-                    if (cvFile) {
-                      try {
-                        base64 = await fileToBase64(cvFile);
-                      } catch (err) {
-                        console.error('Failed encoding CV file:', err);
-                      }
+                    if (!cvFile) {
+                      setTalentErrors({ resume: 'Upload a PDF resume (max 5 MB).' });
+                      setTalentSubmitting(false);
+                      return;
                     }
 
-                    await submitToGoogleSheet({
-                      sheet: 'Talent Community',
-                      data: {
-                        fullName: name,
-                        email,
-                        dialCode,
-                        mobile,
-                        location,
-                        careerInterest: interest,
-                        resumeFileName: cvFileName || '',
-                        resumeBase64: base64,
-                        resumeMimeType: cvFile?.type || 'application/pdf',
-                        consent,
-                      },
+                    const result = await submitTalentCommunity({
+                      full_name: name,
+                      email,
+                      mobile_country: dialCode,
+                      mobile,
+                      location,
+                      career_interest: interest,
+                      consent,
+                      resume: cvFile,
                     });
 
                     setTalentSubmitting(false);
-                    setTalentSubmitted(true);
+
+                    if (result.ok) {
+                      setTalentSubmitted(true);
+                      setTalentErrors({});
+                      return;
+                    }
+
+                    setTalentErrors(result.fields || { _form: result.error });
                   }}
                 >
                   {talentSubmitted ? (
@@ -774,14 +779,40 @@ export default function CareerOverviewPage() {
                     </div>
                   ) : (
                     <>
+                      {talentErrors._form ? (
+                        <div className="car-talent-form-error" role="alert">
+                          {talentErrors._form}
+                        </div>
+                      ) : null}
+
                       <div className="car-talent-field">
                         <label htmlFor="talent-name">Full Name *</label>
-                        <input id="talent-name" type="text" placeholder="e.g. Rahul Sharma" required />
+                        <input
+                          id="talent-name"
+                          type="text"
+                          placeholder="e.g. Rahul Sharma"
+                          required
+                          aria-invalid={Boolean(talentErrors.full_name)}
+                          onChange={() => setTalentErrors((prev) => ({ ...prev, full_name: undefined }))}
+                        />
+                        {talentErrors.full_name ? (
+                          <span className="car-talent-field-error">{talentErrors.full_name}</span>
+                        ) : null}
                       </div>
 
                       <div className="car-talent-field">
                         <label htmlFor="talent-email">Email Address *</label>
-                        <input id="talent-email" type="email" placeholder="e.g. rahul@example.com" required />
+                        <input
+                          id="talent-email"
+                          type="email"
+                          placeholder="e.g. rahul@example.com"
+                          required
+                          aria-invalid={Boolean(talentErrors.email)}
+                          onChange={() => setTalentErrors((prev) => ({ ...prev, email: undefined }))}
+                        />
+                        {talentErrors.email ? (
+                          <span className="car-talent-field-error">{talentErrors.email}</span>
+                        ) : null}
                       </div>
 
                       <div className="car-talent-field">
@@ -794,6 +825,7 @@ export default function CareerOverviewPage() {
                             className="car-talent-dial-select"
                             aria-label="Country dial code"
                             required
+                            onChange={() => setTalentErrors((prev) => ({ ...prev, mobile: undefined }))}
                           >
                             <option value="+91">IN (+91)</option>
                             <option value="+1">US (+1)</option>
@@ -821,18 +853,39 @@ export default function CareerOverviewPage() {
                             placeholder="e.g. 98765 43210"
                             className="car-talent-phone-input"
                             required
+                            aria-invalid={Boolean(talentErrors.mobile)}
+                            onChange={() => setTalentErrors((prev) => ({ ...prev, mobile: undefined }))}
                           />
                         </div>
+                        {talentErrors.mobile ? (
+                          <span className="car-talent-field-error">{talentErrors.mobile}</span>
+                        ) : null}
                       </div>
 
                       <div className="car-talent-field">
                         <label htmlFor="talent-location">Location / Preferred Hub *</label>
-                        <input id="talent-location" type="text" placeholder="e.g. Hyderabad, India / Virginia, USA" required />
+                        <input
+                          id="talent-location"
+                          type="text"
+                          placeholder="e.g. Hyderabad, India / Virginia, USA"
+                          required
+                          aria-invalid={Boolean(talentErrors.location)}
+                          onChange={() => setTalentErrors((prev) => ({ ...prev, location: undefined }))}
+                        />
+                        {talentErrors.location ? (
+                          <span className="car-talent-field-error">{talentErrors.location}</span>
+                        ) : null}
                       </div>
 
                       <div className="car-talent-field car-talent-field--full">
                         <label htmlFor="talent-interest">Career Interest / Function *</label>
-                        <select id="talent-interest" required defaultValue="">
+                        <select
+                          id="talent-interest"
+                          required
+                          defaultValue=""
+                          aria-invalid={Boolean(talentErrors.career_interest)}
+                          onChange={() => setTalentErrors((prev) => ({ ...prev, career_interest: undefined }))}
+                        >
                           <option value="" disabled>Select your primary area of interest</option>
                           <option value="rnd">Research &amp; Development</option>
                           <option value="mfg">Manufacturing &amp; Operations</option>
@@ -840,6 +893,9 @@ export default function CareerOverviewPage() {
                           <option value="commercial">Sales, Marketing &amp; Supply Chain</option>
                           <option value="corporate">Enabling Functions (IT, HR, Finance, Legal)</option>
                         </select>
+                        {talentErrors.career_interest ? (
+                          <span className="car-talent-field-error">{talentErrors.career_interest}</span>
+                        ) : null}
                       </div>
 
                       <div className="car-talent-field car-talent-field--full">
@@ -848,13 +904,15 @@ export default function CareerOverviewPage() {
                           <input
                             id="talent-cv"
                             type="file"
-                            accept=".pdf,.doc,.docx"
+                            accept=".pdf,application/pdf"
                             required
                             className="car-talent-file-input"
+                            aria-invalid={Boolean(talentErrors.resume)}
                             onChange={(e) => {
                               const file = e.target.files?.[0];
                               setCvFile(file || null);
                               setCvFileName(file?.name || '');
+                              setTalentErrors((prev) => ({ ...prev, resume: undefined }));
                             }}
                           />
                           <div className="car-talent-file-custom">
@@ -863,7 +921,7 @@ export default function CareerOverviewPage() {
                                 <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48" />
                               </svg>
                               <span className={`car-talent-file-name ${cvFileName ? 'has-file' : ''}`}>
-                                {cvFileName ? cvFileName : 'Upload your Resume or CV (PDF, DOC, DOCX — max 5MB)'}
+                                {cvFileName ? cvFileName : 'Upload your Resume or CV (PDF — max 5MB)'}
                               </span>
                             </div>
                             <span className="car-talent-file-btn">
@@ -871,14 +929,26 @@ export default function CareerOverviewPage() {
                             </span>
                           </div>
                         </div>
+                        {talentErrors.resume ? (
+                          <span className="car-talent-field-error">{talentErrors.resume}</span>
+                        ) : null}
                       </div>
 
                       <div className="car-talent-consent">
-                        <input id="talent-consent" type="checkbox" required />
+                        <input
+                          id="talent-consent"
+                          type="checkbox"
+                          required
+                          aria-invalid={Boolean(talentErrors.consent)}
+                          onChange={() => setTalentErrors((prev) => ({ ...prev, consent: undefined }))}
+                        />
                         <label htmlFor="talent-consent">
                           I consent to Granules India collecting and processing my personal data for recruitment communications and career updates in compliance with the Digital Personal Data Protection (DPDP) Act, 2023.
                         </label>
                       </div>
+                      {talentErrors.consent ? (
+                        <span className="car-talent-field-error car-talent-field-error--full">{talentErrors.consent}</span>
+                      ) : null}
 
                       <div className="car-talent-btn-row">
                         <button type="submit" className="car-talent-submit-btn" disabled={talentSubmitting}>
