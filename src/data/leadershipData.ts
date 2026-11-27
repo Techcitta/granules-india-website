@@ -358,13 +358,13 @@ export const MANAGEMENT_TEAM: LeadershipMember[] = [
     ],
   },
   {
-    id: 'manikandan-ramalingam',
-    image: 'Mani.jpg',
-    name: 'Mr. Manikandan Ramalingam',
-    role: 'Senior Vice President & Head Formulation R&D',
+    id: 'n-ravi-kumar',
+    image: 'n-ravi-kumar.jpg',
+    name: 'Mr. N. Ravi Kumar',
+    role: 'President - Formulation Research & Development',
     profile: [
-      'Mr. ManiKandan Ramalingam is a pharmaceutical technologist with 27 years of experience and holds M. Pharma Tech from NIPER (Mohali), PhD in Pharmaceutical Sciences and Master black belt in six sigma. In his experience, worked in providing technical, strategic, and functional leadership in uniquely challenging positions in Pharmaceutical Research. Worked at Sun Pharma and Dr. Reddy’s prior to joining Granules; and served as functional head of Product development Research and subject matter expert for formulation at Dr.Reddy’s.',
-      'Has expertise in API Assessment for FD design & API – FD integration, Pre-formulation, Formulation design (different types of dosage forms), Biopharmaceutics and pharmacokinetics, New Technology adoption and Product Scale up and manufacturing. Also served in leading cross functional research team, change management, Training and team building, Regulatory risk management, product selection assessment, Contract research management, thereby ensuring successful translation of products from Ideation to the Market.',
+      'Mr. N. Ravi Kumar is a pharmaceutical R&D professional with over 34 years of experience and holds a Master of Pharmacy in Pharmaceutics from BITS Pilani. In his experience, he has worked across formulation development, product lifecycle management, technology transfer, regulatory strategy and commercialization for global markets. Prior to joining Granules India Limited, he worked with MSN Laboratories, Jubilant, Amneal, Apotex and Ranbaxy.',
+      'He has experience in providing technical and functional leadership in Formulation Research & Development, including building and leading large-scale R&D teams. His expertise spans formulation and product development, product lifecycle management, technology transfer, regulatory strategy and commercialization, thereby supporting the successful progression of products from development to the market.',
     ],
   },
   {
