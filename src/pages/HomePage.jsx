@@ -440,7 +440,6 @@ function Presence() {
   const [hoveredCityId, setHoveredCityId] = useState(null);
 
   const isNetworkTab = active === 1 || active === 2;
-  const isSubsidiarySelected = active === 0 && selectedCityId === 'gpi-us';
   const networkKey = active === 1 ? 'manufacturing' : active === 2 ? 'rd' : null;
   const networkLocations = networkKey ? PRESENCE_NETWORK_LOCATIONS[networkKey] : [];
 
@@ -471,7 +470,7 @@ function Presence() {
   };
 
   const handleToggleCity = (cityId) => {
-    if (!isNetworkTab && active !== 0) return;
+    if (!isNetworkTab) return;
     if (selectedCityId === cityId) {
       setSelectedCityId(null);
       setSelectedCapFilter(null);
@@ -631,112 +630,58 @@ function Presence() {
 
               {/* ============================================================
                 TAB 0: OUR GLOBAL SUBSIDIARIES
-                - Granules Pharmaceuticals Inc, US (Interactive)
+                - Granules Pharma Inc, US
                 - Granules Life Sciences Private Limited, India
                 - Granules CZRO Private Limited, India
                 - Senn Tides Private Limited, India
+                (Purely informational display — no selection or hover animation)
                 ============================================================ */}
               <g
                 className={`presence-layer presence-layer-subsidiaries${active === 0 ? ' is-active' : ''}`}
                 style={{
                   opacity: active === 0 ? 1 : 0,
-                  pointerEvents: active === 0 ? 'auto' : 'none',
+                  pointerEvents: 'none',
                   transition: 'opacity 0.35s ease'
                 }}
               >
-                {/* 1. US Subsidiary: Granules Pharmaceuticals Inc, US (Interactive) */}
-                <g
-                  className={`map-location-node${isSubsidiarySelected ? ' is-selected' : ''}${active === 0 && hoveredCityId === 'gpi-us' ? ' is-hovered' : ''}`}
-                  role={active === 0 ? 'button' : undefined}
-                  tabIndex={active === 0 ? 0 : -1}
-                  aria-label="Granules Pharmaceuticals Inc, US — click to view details"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    if (active === 0) handleToggleCity('gpi-us');
-                  }}
-                  onKeyDown={(e) => {
-                    if (active === 0 && (e.key === 'Enter' || e.key === ' ')) {
-                      e.preventDefault();
-                      handleToggleCity('gpi-us');
-                    }
-                  }}
-                  onMouseEnter={() => {
-                    if (active === 0) setHoveredCityId('gpi-us');
-                  }}
-                  onMouseLeave={() => {
-                    if (active === 0) setHoveredCityId(null);
-                  }}
-                >
-                  <line
-                    x1="261"
-                    y1="327"
-                    x2="245"
-                    y2="252"
-                    stroke={isSubsidiarySelected ? '#0061f8' : 'rgba(0, 97, 248, 0.45)'}
-                    strokeWidth={isSubsidiarySelected ? '1.8' : '1.2'}
-                    strokeLinecap="round"
-                  />
-                  <g className="map-pill-group" filter="url(#map-pill-shadow)">
-                    <rect
-                      x="150"
-                      y="226"
-                      width="190"
-                      height="26"
-                      rx="13"
-                      fill={isSubsidiarySelected ? '#eff6ff' : '#ffffff'}
-                      stroke={isSubsidiarySelected ? '#0061f8' : '#d0e2ff'}
-                      strokeWidth={isSubsidiarySelected ? '1.6' : '1'}
-                    />
-                    <text
-                      x="245"
-                      y="239.5"
-                      fill={isSubsidiarySelected ? '#004ecc' : '#0061f8'}
-                      fontSize="9.5"
-                      fontWeight="700"
-                      fontFamily="'Manrope', sans-serif"
-                      letterSpacing="0.2px"
-                      textAnchor="middle"
-                      dominantBaseline="central"
-                    >
-                      GRANULES PHARMACEUTICALS INC, US
-                    </text>
-                  </g>
-                  {isSubsidiarySelected && (
-                    <circle className="map-pin-pulse" cx="261" cy="327" r="13.5" />
-                  )}
-                  <circle className="map-pin-dot" cx="261" cy="327" r="7.5" fill="url(#map-pin-3d)" filter="url(#map-pin-shadow)" />
+                {/* 1. US Subsidiary: Granules Pharma Inc, US */}
+                <line x1="261" y1="327" x2="245" y2="252" stroke="rgba(0, 97, 248, 0.45)" strokeWidth="1.2" strokeLinecap="round" />
+                <g className="map-pill-static" filter="url(#map-pill-shadow)">
+                  <rect x="150" y="226" width="190" height="26" rx="13" fill="#ffffff" stroke="#d0e2ff" strokeWidth="1" />
+                  <text x="245" y="239.5" fill="#0061f8" fontSize="9.5" fontWeight="700" fontFamily="'Manrope', sans-serif" letterSpacing="0.2px" textAnchor="middle" dominantBaseline="central">
+                    GRANULES PHARMACEUTICALS INC, US
+                  </text>
                 </g>
+                <circle className="map-pin-static" cx="261" cy="327" r="7.5" fill="url(#map-pin-3d)" filter="url(#map-pin-shadow)" />
 
                 {/* 2. India Subsidiaries: Leader lines from Hyderabad (698, 413) to stacked pills */}
-                <g style={{ pointerEvents: 'none' }}>
-                  <line x1="698" y1="413" x2="725" y2="360" stroke="rgba(0, 97, 248, 0.45)" strokeWidth="1.2" strokeLinecap="round" />
-                  <line x1="698" y1="413" x2="725" y2="394" stroke="rgba(0, 97, 248, 0.45)" strokeWidth="1.2" strokeLinecap="round" />
-                  <line x1="698" y1="413" x2="725" y2="428" stroke="rgba(0, 97, 248, 0.45)" strokeWidth="1.2" strokeLinecap="round" />
+                <line x1="698" y1="413" x2="725" y2="360" stroke="rgba(0, 97, 248, 0.45)" strokeWidth="1.2" strokeLinecap="round" />
+                <line x1="698" y1="413" x2="725" y2="394" stroke="rgba(0, 97, 248, 0.45)" strokeWidth="1.2" strokeLinecap="round" />
+                <line x1="698" y1="413" x2="725" y2="428" stroke="rgba(0, 97, 248, 0.45)" strokeWidth="1.2" strokeLinecap="round" />
 
-                  {/* Stacked Pills for Indian Subsidiaries */}
-                  <g className="map-pill-static" filter="url(#map-pill-shadow)">
-                    {/* Granules Life Sciences Private Limited, India */}
-                    <rect x="725" y="347" width="264" height="24" rx="12" fill="#ffffff" stroke="#d0e2ff" strokeWidth="1" />
-                    <text x="857" y="359.5" fill="#0061f8" fontSize="8.9" fontWeight="700" fontFamily="'Manrope', sans-serif" letterSpacing="0.2px" textAnchor="middle" dominantBaseline="central">
-                      GRANULES LIFE SCIENCES PRIVATE LIMITED, INDIA
-                    </text>
+                {/* Stacked Pills for Indian Subsidiaries */}
+                <g className="map-pill-static" filter="url(#map-pill-shadow)">
+                  {/* Granules Life Sciences Private Limited, India */}
+                  <rect x="725" y="347" width="264" height="24" rx="12" fill="#ffffff" stroke="#d0e2ff" strokeWidth="1" />
+                  <text x="857" y="359.5" fill="#0061f8" fontSize="8.9" fontWeight="700" fontFamily="'Manrope', sans-serif" letterSpacing="0.2px" textAnchor="middle" dominantBaseline="central">
+                    GRANULES LIFE SCIENCES PRIVATE LIMITED, INDIA
+                  </text>
 
-                    {/* Granules CZRO Private Limited, India */}
-                    <rect x="725" y="381" width="224" height="24" rx="12" fill="#ffffff" stroke="#d0e2ff" strokeWidth="1" />
-                    <text x="837" y="393.5" fill="#0061f8" fontSize="9.2" fontWeight="700" fontFamily="'Manrope', sans-serif" letterSpacing="0.2px" textAnchor="middle" dominantBaseline="central">
-                      GRANULES CZRO PRIVATE LIMITED, INDIA
-                    </text>
+                  {/* Granules CZRO Private Limited, India */}
+                  <rect x="725" y="381" width="224" height="24" rx="12" fill="#ffffff" stroke="#d0e2ff" strokeWidth="1" />
+                  <text x="837" y="393.5" fill="#0061f8" fontSize="9.2" fontWeight="700" fontFamily="'Manrope', sans-serif" letterSpacing="0.2px" textAnchor="middle" dominantBaseline="central">
+                    GRANULES CZRO PRIVATE LIMITED, INDIA
+                  </text>
 
-                    {/* Senn Tides Private Limited, India */}
-                    <rect x="725" y="415" width="208" height="24" rx="12" fill="#ffffff" stroke="#d0e2ff" strokeWidth="1" />
-                    <text x="829" y="427.5" fill="#0061f8" fontSize="9.2" fontWeight="700" fontFamily="'Manrope', sans-serif" letterSpacing="0.2px" textAnchor="middle" dominantBaseline="central">
-                      SENN TIDES PRIVATE LIMITED, INDIA
-                    </text>
-                  </g>
-
-                  {/* Dot at Hyderabad */}
-                  <circle className="map-pin-static" cx="698" cy="413" r="6.5" fill="url(#map-pin-3d)" filter="url(#map-pin-shadow)" />
+                  {/* Senn Tides Private Limited, India */}
+                  <rect x="725" y="415" width="208" height="24" rx="12" fill="#ffffff" stroke="#d0e2ff" strokeWidth="1" />
+                  <text x="829" y="427.5" fill="#0061f8" fontSize="9.2" fontWeight="700" fontFamily="'Manrope', sans-serif" letterSpacing="0.2px" textAnchor="middle" dominantBaseline="central">
+                    SENN TIDES PRIVATE LIMITED, INDIA
+                  </text>
                 </g>
+
+                {/* Dot at Hyderabad */}
+                <circle className="map-pin-static" cx="698" cy="413" r="6.5" fill="url(#map-pin-3d)" filter="url(#map-pin-shadow)" />
               </g>
 
               {/* TAB 1: OUR MANUFACTURING FACILITIES */}
@@ -747,58 +692,6 @@ function Presence() {
             </svg>
           </div>
         </div>
-
-        {/* Subsidiary Details Box on the right side of the map (Tab 0: GPI US) */}
-        {isSubsidiarySelected && (
-          <div
-            key="gpi-us"
-            className="city-popover-box"
-            role="dialog"
-            aria-modal="false"
-            aria-label="Granules Pharmaceuticals Inc. details"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="city-popover-head">
-              <div className="city-popover-title-wrap">
-                <span className="city-popover-pin-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M12 21s-6-5.4-6-10.5a6 6 0 1 1 12 0C18 15.6 12 21 12 21z" />
-                    <circle cx="12" cy="10.5" r="2.2" />
-                  </svg>
-                </span>
-                <div>
-                  <div className="city-popover-title">Granules Pharmaceuticals Inc.</div>
-                  <div className="city-popover-sub">Chantilly, Virginia, USA</div>
-                </div>
-              </div>
-              <button
-                type="button"
-                className="city-popover-close"
-                onClick={() => setSelectedCityId(null)}
-                aria-label="Close"
-                title="Close details"
-              >
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <line x1="18" y1="6" x2="6" y2="18" />
-                  <line x1="6" y1="6" x2="18" y2="18" />
-                </svg>
-              </button>
-            </div>
-
-            <div className="city-popover-desc-wrap">
-              <p className="city-popover-desc">
-                Strengthening patient access in North America through direct commercial presence and manufacturing base.
-              </p>
-            </div>
-
-            <div className="city-popover-foot">
-              <Link to="/company/global-subsidiaries" className="city-popover-explore">
-                <span>Explore global subsidiaries</span>
-                <span aria-hidden="true">&rarr;</span>
-              </Link>
-            </div>
-          </div>
-        )}
 
         {/* City Details Box on the right side of the map */}
         {activeCityMeta && (
