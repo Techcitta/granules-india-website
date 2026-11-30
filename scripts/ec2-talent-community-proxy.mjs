@@ -31,6 +31,7 @@ const UPSTREAM = (
 const DEFAULT_ORIGINS = [
   'https://www.granulesindia.com',
   'https://granulesindia.com',
+  'https://test.granulesindia.com',
   'http://localhost:5173',
   'http://127.0.0.1:5173',
 ];
