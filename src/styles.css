@@ -1035,14 +1035,9 @@ p {
   pointer-events: none !important;
 }
 
-/* Global Subsidiaries layer is display-only with no interactive popover selection */
-.presence-layer-subsidiaries,
-.presence-layer-subsidiaries * {
-  cursor: default !important;
-  pointer-events: none !important;
-}
-
+/* Static display-only pins/pills (Indian subsidiaries in Tab 0) */
 .map-pill-static,
+.map-pill-static *,
 .map-pin-static {
   cursor: default !important;
   pointer-events: none !important;
@@ -1050,18 +1045,7 @@ p {
   transform: none !important;
 }
 
-.presence-layer-subsidiaries .map-pill-group,
-.presence-layer-subsidiaries .map-pill-static,
-.presence-layer-subsidiaries .map-pin-dot,
-.presence-layer-subsidiaries .map-pin-static {
-  cursor: default !important;
-  pointer-events: none !important;
-  transform: none !important;
-}
-
-.presence-layer-subsidiaries .map-pill-group:hover,
 .presence-layer-subsidiaries .map-pill-static:hover,
-.presence-layer-subsidiaries .map-pill-group:hover rect,
 .presence-layer-subsidiaries .map-pill-static:hover rect {
   stroke: #d0e2ff !important;
   stroke-width: 1 !important;
@@ -1069,12 +1053,10 @@ p {
   transform: none !important;
 }
 
-.presence-layer-subsidiaries .map-pill-group:hover text,
 .presence-layer-subsidiaries .map-pill-static:hover text {
   fill: #0061f8 !important;
 }
 
-.presence-layer-subsidiaries .map-pin-dot:hover,
 .presence-layer-subsidiaries .map-pin-static:hover {
   transform: none !important;
 }
@@ -1487,6 +1469,22 @@ p {
   font-weight: 600;
   color: #0d2149;
   line-height: 1.35;
+}
+
+.city-popover-desc-wrap {
+  padding: 12px 16px 14px;
+}
+
+.city-popover-desc {
+  margin: 0;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f8fbff;
+  border: 1px solid #e6effc;
+  font-size: 13px;
+  font-weight: 500;
+  color: #1e3358;
+  line-height: 1.55;
 }
 
 .city-popover-unit-caps {
