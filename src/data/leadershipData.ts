@@ -348,7 +348,7 @@ export const MANAGEMENT_TEAM: LeadershipMember[] = [
   },
   {
     id: 'ramraj-rangarajalu',
-    image: 'Ramraj.JPG',
+    image: 'ramraj-rangarajalu.jpg',
     name: 'Mr. Ramraj Rangarajalu',
     role: 'President and Head - Formulations Operations',
     profile: [
@@ -369,7 +369,7 @@ export const MANAGEMENT_TEAM: LeadershipMember[] = [
   },
   {
     id: 'baskaran-pn',
-    image: 'Baskaran.jpeg',
+    image: 'baskaran-pn.jpg',
     name: 'Dr. Baskaran PN',
     role: 'President & Head - API Operations',
     profile: [
