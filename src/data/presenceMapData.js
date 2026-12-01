@@ -29,6 +29,93 @@ export const PRESENCE_CAPABILITIES = [
   },
 ];
 
+export const PRESENCE_SUBSIDIARIES = [
+  {
+    id: 'gpi-us',
+    title: 'Granules Pharmaceuticals Inc.',
+    subtitle: 'Chantilly, Virginia, USA',
+    description:
+      'Strengthening patient access in North America through direct commercial presence and manufacturing base.',
+    href: '/company/global-subsidiaries',
+    pin: { cx: 261, cy: 327, r: 7.5 },
+    line: { x1: 261, y1: 327, x2: 245, y2: 252 },
+    pill: {
+      x: 150,
+      y: 226,
+      width: 190,
+      height: 26,
+      rx: 13,
+      textX: 245,
+      textY: 239.5,
+      fontSize: 9.5,
+      label: 'GRANULES PHARMACEUTICALS INC, US',
+    },
+  },
+  {
+    id: 'gls-india',
+    title: 'Granules Life Sciences',
+    subtitle: 'Hyderabad, Telangana, India',
+    description:
+      'State-of-the-art oral solid facility designed to accelerate the next phase of growth in regulated markets through quality, innovation and manufacturing excellence.',
+    href: '/company/global-subsidiaries',
+    pin: { cx: 698, cy: 413, r: 6.5 },
+    line: { x1: 698, y1: 413, x2: 725, y2: 360 },
+    pill: {
+      x: 725,
+      y: 347,
+      width: 264,
+      height: 24,
+      rx: 12,
+      textX: 857,
+      textY: 359.5,
+      fontSize: 8.9,
+      label: 'GRANULES LIFE SCIENCES PRIVATE LIMITED, INDIA',
+    },
+  },
+  {
+    id: 'czro-india',
+    title: 'Granules CZRO',
+    subtitle: 'Hyderabad, Telangana, India',
+    description:
+      'Integrating sustainability through green chemistry, circular manufacturing, and net-zero innovation.',
+    href: '/company/global-subsidiaries',
+    pin: { cx: 698, cy: 413, r: 6.5 },
+    line: { x1: 698, y1: 413, x2: 725, y2: 394 },
+    pill: {
+      x: 725,
+      y: 381,
+      width: 224,
+      height: 24,
+      rx: 12,
+      textX: 837,
+      textY: 393.5,
+      fontSize: 9.2,
+      label: 'GRANULES CZRO PRIVATE LIMITED, INDIA',
+    },
+  },
+  {
+    id: 'senn-tides-india',
+    title: 'Senn Tides India Private Limited',
+    subtitle: 'Hyderabad, Telangana, India',
+    description:
+      'Advancing peptide-based therapies through specialized CDMO capabilities.',
+    href: '/company/global-subsidiaries',
+    pin: { cx: 698, cy: 413, r: 6.5 },
+    line: { x1: 698, y1: 413, x2: 725, y2: 428 },
+    pill: {
+      x: 725,
+      y: 415,
+      width: 208,
+      height: 24,
+      rx: 12,
+      textX: 829,
+      textY: 427.5,
+      fontSize: 9.2,
+      label: 'SENN TIDES PRIVATE LIMITED, INDIA',
+    },
+  },
+];
+
 export const PRESENCE_NETWORK_LOCATIONS = {
   manufacturing: [
     {
