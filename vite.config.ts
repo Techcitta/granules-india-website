@@ -2,6 +2,7 @@ import { defineConfig, loadEnv, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
 import path from 'path';
 import fs from 'fs';
+import { resolveTalentUpstream } from './scripts/talentCommunityUpstream.mjs';
 
 function resolveChatbotTarget(env: Record<string, string>): string {
   const configured = env.CHATBOT_API_TARGET?.trim();
@@ -92,10 +93,7 @@ function chatbotAskProxyPlugin(target: string, apiKey: string): Plugin {
   };
 }
 
-const DEFAULT_TALENT_API_URL =
-  'http://careers.uat.mygranules.com/api/talent-community';
-
-function talentCommunityProxyPlugin(target: string, apiKey: string): Plugin {
+function talentCommunityProxyPlugin(env: Record<string, string>): Plugin {
   return {
     name: 'talent-community-proxy',
     configureServer(server) {
@@ -113,10 +111,14 @@ function talentCommunityProxyPlugin(target: string, apiKey: string): Plugin {
           return;
         }
 
-        if (!apiKey) {
+        const site = req.headers.origin || req.headers.referer || '';
+        const target = resolveTalentUpstream(env, site);
+
+        if (!target.apiKey) {
+          const missing = target.tier === 'prod' ? 'TALENT_API_KEY_PROD' : 'TALENT_API_KEY';
           res.statusCode = 500;
           res.setHeader('Content-Type', 'application/json');
-          res.end(JSON.stringify({ error: 'TALENT_API_KEY is not set in .env' }));
+          res.end(JSON.stringify({ error: `${missing} is not set in .env` }));
           return;
         }
 
@@ -127,10 +129,10 @@ function talentCommunityProxyPlugin(target: string, apiKey: string): Plugin {
           }
 
           const contentType = req.headers['content-type'] ?? '';
-          const upstream = await fetch(target, {
+          const upstream = await fetch(target.url, {
             method: 'POST',
             headers: {
-              'x-api-key': apiKey,
+              'x-api-key': target.apiKey,
               ...(contentType ? { 'Content-Type': contentType } : {}),
               Accept: 'application/json',
             },
@@ -180,14 +182,11 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
   const chatbotApiKey = env.CHATBOT_API_KEY || env.VITE_CHATBOT_API_KEY || '';
   const chatbotTarget = resolveChatbotTarget(env);
-  const talentApiKey = env.TALENT_API_KEY || '';
-  const talentApiUrl = (env.TALENT_API_URL || DEFAULT_TALENT_API_URL).trim();
-
   return {
   plugins: [
     react(),
     chatbotAskProxyPlugin(chatbotTarget, chatbotApiKey),
-    talentCommunityProxyPlugin(talentApiUrl, talentApiKey),
+    talentCommunityProxyPlugin(env),
     servePublicAssetsPlugin(),
   ],
   build: {

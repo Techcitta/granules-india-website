@@ -1,10 +1,12 @@
 /**
  * Talent Community (Recruit Portal) client.
  *
- * Dev:  POST `/api/talent-community` (Vite proxy → Recruit Portal, key from TALENT_API_KEY)
- * Prod: POST CloudFront/EC2 proxy (same stack as chatbot `/ask`; key stays on EC2)
+ * Dev:  POST `/api/talent-community` (Vite proxy → Recruit Portal)
+ * Prod: POST CloudFront/EC2 proxy (same stack as chatbot `/ask`)
  *
- * Never expose TALENT_API_KEY as VITE_*.
+ * The proxy sends granulesindia.com to the production Recruit Portal and
+ * every other site (test, localhost) to UAT. Keys stay on the server.
+ * Never expose TALENT_API_KEY or TALENT_API_KEY_PROD as VITE_*.
  */
 
 const DEFAULT_DEV_ENDPOINT = '/api/talent-community';
@@ -21,7 +23,8 @@ export function resolveTalentCommunityEndpoint(): string {
   return configured || DEFAULT_PROD_ENDPOINT;
 }
 
-export const FULL_NAME_PATTERN = /^[A-Za-z .'-]+$/;
+/** Letters in any language (including vowel signs), spaces, and . ' - */
+export const FULL_NAME_PATTERN = /^[\p{L}\p{M} .'-]+$/u;
 export const LOCATION_PATTERN = /^[A-Za-z0-9 .,'()/&-]+$/;
 export const CAREER_INTEREST_PATTERN = LOCATION_PATTERN;
 
@@ -69,12 +72,14 @@ export type TalentCommunityFailure = {
 
 export type TalentCommunityResult = TalentCommunitySuccess | TalentCommunityFailure;
 
-/** Normalize dial codes like `+1-ca` → `+1` for the Recruit Portal API. */
+/** Normalize dial codes like `+1-ca` or `91` → `+91` for the Recruit Portal API. */
 export function normalizeMobileCountry(dialCode: string): string {
   const raw = (dialCode || '+91').trim();
   if (raw === '+other') return '+91';
-  const match = raw.match(/^\+\d+/);
-  return match ? match[0] : '+91';
+  const withPlus = raw.match(/^\+\d+/);
+  if (withPlus) return withPlus[0];
+  const digits = raw.match(/^\d+/);
+  return digits ? `+${digits[0]}` : '+91';
 }
 
 /** Strip spaces and dashes; keep digits only. */
@@ -105,10 +110,10 @@ export function validateTalentCommunityFields(
 
   if (!mobile) {
     errors.mobile = 'Mobile number is required.';
-  } else if (mobileCountry === '+91' && !/^\d{10}$/.test(mobile)) {
-    errors.mobile = 'For +91, enter exactly 10 digits.';
-  } else if (!/^\d{6,15}$/.test(mobile)) {
-    errors.mobile = 'Enter a valid mobile number.';
+  } else if (mobileCountry === '+91' && !/^[6-9]\d{9}$/.test(mobile)) {
+    errors.mobile = 'For +91, enter a 10-digit number starting with 6, 7, 8, or 9.';
+  } else if (!/^\d{6,14}$/.test(mobile)) {
+    errors.mobile = 'Enter 6–14 digits.';
   }
 
   if (location.length < 2 || location.length > 150) {
@@ -130,11 +135,12 @@ export function validateTalentCommunityFields(
   if (!input.resume) {
     errors.resume = 'Upload a PDF resume (max 5 MB).';
   } else {
-    const isPdf =
-      input.resume.type === 'application/pdf' ||
-      input.resume.name.toLowerCase().endsWith('.pdf');
+    const fileName = input.resume.name || '';
+    const isPdf = fileName.toLowerCase().endsWith('.pdf');
     if (!isPdf) {
       errors.resume = 'Resume must be a PDF file.';
+    } else if (fileName.length > 200) {
+      errors.resume = 'Resume file name must be 200 characters or fewer.';
     } else if (input.resume.size > MAX_RESUME_BYTES) {
       errors.resume = 'Resume must be 5 MB or smaller.';
     }
@@ -158,7 +164,7 @@ export async function submitTalentCommunity(
 
   const fd = new FormData();
   fd.append('full_name', fields.full_name.trim());
-  fd.append('email', fields.email.trim());
+  fd.append('email', fields.email.trim().toLowerCase());
   fd.append('mobile_country', normalizeMobileCountry(fields.mobile_country));
   fd.append('mobile', normalizeMobile(fields.mobile));
   fd.append('location', fields.location.trim());

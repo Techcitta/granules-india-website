@@ -741,7 +741,9 @@ export default function CareerOverviewPage() {
                     const mobile = (formEl.querySelector('#talent-mobile') as HTMLInputElement)?.value || '';
                     const location = (formEl.querySelector('#talent-location') as HTMLInputElement)?.value || '';
                     const interestSelect = formEl.querySelector('#talent-interest') as HTMLSelectElement;
-                    const interest = interestSelect?.options[interestSelect.selectedIndex]?.text || '';
+                    const interest = interestSelect?.value
+                      ? interestSelect.options[interestSelect.selectedIndex]?.text || ''
+                      : '';
                     const consent = (formEl.querySelector('#talent-consent') as HTMLInputElement)?.checked || false;
 
                     if (!cvFile) {

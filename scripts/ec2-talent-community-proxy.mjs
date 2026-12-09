@@ -4,13 +4,15 @@
  * https://d33jq5pa6sscaw.cloudfront.net).
  *
  * Env:
- *   TALENT_API_KEY   required — Recruit Portal x-api-key
- *   TALENT_API_URL   optional — default UAT endpoint
- *   PORT             optional — default 8787
- *   CORS_ORIGINS     optional — comma-separated; default Granules + localhost
+ *   TALENT_API_KEY       UAT x-api-key (test.granulesindia.com, localhost)
+ *   TALENT_API_URL       optional UAT override
+ *   TALENT_API_KEY_PROD  production x-api-key (granulesindia.com only)
+ *   TALENT_API_URL_PROD  optional production override
+ *   PORT                 optional — default 8787
+ *   CORS_ORIGINS         optional — comma-separated; default Granules + localhost
  *
  * Example (PM2):
- *   TALENT_API_KEY=... pm2 start scripts/ec2-talent-community-proxy.mjs --name talent-proxy
+ *   TALENT_API_KEY=... TALENT_API_KEY_PROD=... pm2 start scripts/ec2-talent-community-proxy.mjs --name talent-proxy
  *
  * Nginx / CloudFront should route:
  *   /api/talent-community  →  http://127.0.0.1:8787/api/talent-community
@@ -20,13 +22,9 @@
  */
 
 import http from 'node:http';
+import { resolveTalentUpstream } from './talentCommunityUpstream.mjs';
 
 const PORT = Number(process.env.PORT || 8787);
-const API_KEY = (process.env.TALENT_API_KEY || '').trim();
-const UPSTREAM = (
-  process.env.TALENT_API_URL ||
-  'http://careers.uat.mygranules.com/api/talent-community'
-).trim();
 
 const DEFAULT_ORIGINS = [
   'https://www.granulesindia.com',
@@ -87,8 +85,12 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  if (!API_KEY) {
-    sendJson(res, 500, { error: 'TALENT_API_KEY is not configured on the proxy' }, origin);
+  const site = origin || req.headers.referer || '';
+  const target = resolveTalentUpstream(process.env, site);
+
+  if (!target.apiKey) {
+    const missing = target.tier === 'prod' ? 'TALENT_API_KEY_PROD' : 'TALENT_API_KEY';
+    sendJson(res, 500, { error: `${missing} is not configured on the proxy` }, origin);
     return;
   }
 
@@ -100,10 +102,10 @@ const server = http.createServer(async (req, res) => {
 
   try {
     const body = await readBody(req);
-    const upstream = await fetch(UPSTREAM, {
+    const upstream = await fetch(target.url, {
       method: 'POST',
       headers: {
-        'x-api-key': API_KEY,
+        'x-api-key': target.apiKey,
         'Content-Type': contentType,
         Accept: 'application/json',
       },
@@ -124,7 +126,9 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, '0.0.0.0', () => {
+  const uat = resolveTalentUpstream(process.env, 'https://test.granulesindia.com');
+  const prod = resolveTalentUpstream(process.env, 'https://www.granulesindia.com');
   console.log(`[talent-proxy] listening on http://0.0.0.0:${PORT}/api/talent-community`);
-  console.log(`[talent-proxy] upstream=${UPSTREAM}`);
-  console.log(`[talent-proxy] apiKey=${API_KEY ? 'set' : 'MISSING'}`);
+  console.log(`[talent-proxy] uat=${uat.url} key=${uat.apiKey ? 'set' : 'MISSING'}`);
+  console.log(`[talent-proxy] prod=${prod.url} key=${prod.apiKey ? 'set' : 'MISSING'}`);
 });

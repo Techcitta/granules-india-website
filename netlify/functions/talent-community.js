@@ -1,13 +1,11 @@
 /**
  * Netlify Function: proxies Join Talent Community submissions to Recruit Portal.
  *
- * Env:
- *   TALENT_API_KEY  (required) — x-api-key for the Recruit Portal API
- *   TALENT_API_URL  (optional) — defaults to UAT endpoint
+ * Live site (granulesindia.com) uses TALENT_API_KEY_PROD.
+ * Test site and everything else use TALENT_API_KEY (UAT).
  */
 
-const DEFAULT_TALENT_API_URL =
-  'http://careers.uat.mygranules.com/api/talent-community';
+import { resolveTalentUpstream } from '../../scripts/talentCommunityUpstream.mjs';
 
 function corsHeaders(origin) {
   return {
@@ -32,14 +30,15 @@ export async function handler(event) {
     };
   }
 
-  const apiKey = process.env.TALENT_API_KEY || '';
-  const target = (process.env.TALENT_API_URL || DEFAULT_TALENT_API_URL).trim();
+  const site = event.headers?.origin || event.headers?.Origin || event.headers?.referer || event.headers?.Referer || '';
+  const target = resolveTalentUpstream(process.env, site);
 
-  if (!apiKey) {
+  if (!target.apiKey) {
+    const missing = target.tier === 'prod' ? 'TALENT_API_KEY_PROD' : 'TALENT_API_KEY';
     return {
       statusCode: 500,
       headers: { ...headers, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ error: 'Talent Community API is not configured' }),
+      body: JSON.stringify({ error: `${missing} is not configured` }),
     };
   }
 
@@ -61,10 +60,10 @@ export async function handler(event) {
     : Buffer.from(event.body || '', 'utf8');
 
   try {
-    const upstream = await fetch(target, {
+    const upstream = await fetch(target.url, {
       method: 'POST',
       headers: {
-        'x-api-key': apiKey,
+        'x-api-key': target.apiKey,
         'Content-Type': contentType,
       },
       body: bodyBuffer,
