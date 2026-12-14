@@ -120,35 +120,6 @@ export const BOARD_OF_DIRECTORS: LeadershipMember[] = [
     ],
   },
   {
-    id: 'saumen-chakraborty',
-    image: 'Priyanka (6).jpg',
-    name: 'Dr. Saumen Chakraborty',
-    role: 'Independent Director',
-    profile: [
-      'Dr. Saumen Chakraborty is a Graduate in Physics from Visvabharati University- Santiniketan, a Postgraduate in Management from the Indian Institute of Management (IIM)- Ahmedabad and is an Executive Fellow in Management from the Indian School of Business (ISB)- Hyderabad. He possesses over four decades of rich experience in Corporate Finance, Human Resources, IT& BPE, Manufacturing Operations and Quality functions while working with Dr. Reddy’s, Tecumseh, Eicher, C-DoT and CMC. He had played a significant role in the evolution of Dr. Reddy\'s as a Global Pharmaceutical Company, while handling various CXOs roles over 20 years. As a Global CFO at Dr. Reddy’s, he built robust financial systems and strong corporate governance thereby enhancing shareholders value.',
-      'Dr. Saumen as Global Chief of HR, built contemporary HR processes and systems to make Dr. Reddy’s a Great Place to Work. He established the Business Process Excellence function and led TOC implementation in Dr. Reddy’s. Saumen has sharp business acumen, strong process orientation and leadership capabilities to build high-performing teams. He is the recipient of the Best CFO award from various bodies, including CNBC, IMA and BW-Yes Bank. He has been a speaker at multiple global and national conferences and academic institutes. He serves as an Independent Director for Krishna Institute of Medical Sciences Limited. He is the founder and Managing Director of Samarjita Management Consultancy Private Limited.',
-    ],
-    directorships: [
-      'Samarjita Management Consultancy Private Limited, Managing Director',
-      'Krishna Institute of Medical Sciences Limited, Independent Director',
-      'Premas Biotech Private Limited, Director',
-    ],
-  },
-  {
-    id: 'sucharita-palepu',
-    image: 'Priyanka (8).jpg',
-    name: 'Mrs. Sucharita Rao Palepu',
-    role: 'Independent Director',
-    profile: [
-      'Sucharita Rao Palepu is a Chartered Accountant and possesses over three decades of professional experience in Information Technology and Financial Services Industries. She is currently an Independent Advisor, specialising in Organisation & HR Transformation. She was earlier in HR Leadership positions at Tech Mahindra, Infosys and Mahindra Satyam and was also associated with SMIFS Capital Markets & Pennar Paterson Securities.',
-      'She has worked extensively on HR Strategy, Talent Management, Learning & Development, Global Reward programs and Diversity initiatives. Over her career in HR, she has led several transformation programs and large-scale initiatives that have been recognised across various platforms. She is actively involved in a few NGOs and is also a certified coach. She was awarded the Exemplary Woman in Leadership Award (APAC) in HR Branding Awards 2015- 16.',
-    ],
-    directorships: [
-      'Adithya Automotive Applications Limited, Director',
-      'Serene Valley Realtors LLP, Partner',
-    ],
-  },
-  {
     id: 'kapil-mehan',
     image: 'Kapil.jpg',
     name: 'Mr. Kapil Kumar Mehan',

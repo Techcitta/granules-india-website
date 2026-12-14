@@ -265,26 +265,6 @@
   transform: scale(1.03) !important;
 }
 
-.ld-photo--saumen-chakraborty img,
-.ld-profile-img--saumen-chakraborty img {
-  object-fit: cover !important;
-  object-position: center center !important;
-}
-
-.ld-card:hover .ld-photo--saumen-chakraborty img {
-  transform: scale(1.03) !important;
-}
-
-.ld-photo--sucharita-palepu img,
-.ld-profile-img--sucharita-palepu img {
-  object-fit: cover !important;
-  object-position: center top !important;
-}
-
-.ld-card:hover .ld-photo--sucharita-palepu img {
-  transform: scale(1.03) !important;
-}
-
 .ld-photo--kapil-mehan,
 .ld-profile-img--kapil-mehan {
   background: #ffffff !important;
